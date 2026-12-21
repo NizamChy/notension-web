@@ -12,7 +12,11 @@ const nextConfig = {
   reactStrictMode: false,
   // Workspace package shipped as TypeScript source.
   transpilePackages: ["@notension/shared"],
+  // Serve images as-is: Vercel Image Optimization has a 5,000/month cap on the
+  // free plan and this site used it up. Files in public/ are already small
+  // WebP/JPG (re-compress big ones with scripts/compress-images.mjs).
   images: {
+    unoptimized: true,
     remotePatterns: [
       {
         protocol: "https",
