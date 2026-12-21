@@ -13,7 +13,7 @@ const schema = z.object({
   PGLITE_DIR: z.string().default("./.pglite"),
   PORT: z.coerce.number().int().positive().default(4000),
   // Comma-separated origins allowed to call the API from a browser.
-  CORS_ORIGINS: z.string().default("http://localhost:3000,https://notension-main.vercel.app"),
+  CORS_ORIGINS: z.string().default("http://localhost:3000,https://notension-web.vercel.app,https://notension-main.vercel.app"),
 
   // Session signing secret. When unset, one is generated on first start and
   // kept in the database (table app_secret).
@@ -41,5 +41,5 @@ const schema = z.object({
 export const env = schema.parse(process.env);
 
 export const webUrl = (e: Env = env) =>
-  (e.WEB_URL ?? (e.VERCEL_PROJECT_PRODUCTION_URL ? "https://notension-main.vercel.app" : "http://localhost:3000")).replace(/\/+$/, "");
+  (e.WEB_URL ?? (e.VERCEL_PROJECT_PRODUCTION_URL ? "https://notension-web.vercel.app" : "http://localhost:3000")).replace(/\/+$/, "");
 export type Env = z.infer<typeof schema>;

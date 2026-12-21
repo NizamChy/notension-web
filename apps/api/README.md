@@ -41,7 +41,7 @@ To keep a service on demo data, list it in
 | `DATABASE_URL` | (none: PGlite) | Postgres connection string |
 | `PGLITE_DIR` | `./.pglite` | Where PGlite keeps its data |
 | `PORT` | `4000` | HTTP port |
-| `CORS_ORIGINS` | `http://localhost:3000,https://notension-main.vercel.app` | Browser origins (also Better Auth's trusted origins) |
+| `CORS_ORIGINS` | `http://localhost:3000,https://notension-web.vercel.app,https://notension-main.vercel.app` | Browser origins (also Better Auth's trusted origins) |
 | `BETTER_AUTH_SECRET` | (generated, kept in `app_secret`) | Session signing secret, 32+ characters |
 | `BETTER_AUTH_URL` | Vercel production URL or `http://localhost:PORT` | The API's public URL |
 | `SMS_API_KEY`, `SMS_SENDER_ID` | (none) | [BulkSMSBD](https://bulksmsbd.net) credentials. Without them no SMS is sent and the OTP comes back in the send-otp response (demo behaviour) |

@@ -15,7 +15,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 const here = dirname(fileURLToPath(import.meta.url));
 const data = JSON.parse(readFileSync(join(here, "../../../packages/shared/src/demo-accounts.json"), "utf8"));
 const out = join(here, "../public/demo-accounts.pdf");
-const SITE = "https://notension-main.vercel.app";
+const SITE = "https://notension-web.vercel.app";
 
 const ROLE_LABELS = {
   super_admin: "Super admin",

@@ -65,8 +65,8 @@ reached, so it still works without a backend.
 Requirements: Node.js 20.9 or newer and npm.
 
 ```bash
-git clone https://github.com/NizamChy/notension-main.git
-cd notension-main
+git clone https://github.com/NizamChy/notension-web.git
+cd notension-web
 npm install
 npm run dev
 ```
@@ -268,7 +268,7 @@ The app is deployed on [Vercel](https://vercel.com). Every pull request gets a
 preview deployment, and merging to `main` deploys to production. There are
 two Vercel projects:
 
-- `notension-main` (Root Directory `apps/web`): <https://notension-main.vercel.app>
+- `notension-web` (Root Directory `apps/web`): <https://notension-web.vercel.app> (the old <https://notension-main.vercel.app> redirects here)
 - `notension-api` (Root Directory `apps/api`): <https://notension-api.vercel.app>, with a Neon Postgres database
 
 Set the environment variables above in the Vercel project settings.
