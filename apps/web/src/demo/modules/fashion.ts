@@ -13,6 +13,7 @@ import {
   MENS_PRODUCT,
   CREATE_ORDER,
   WOMENS_PRODUCT,
+  SINGLE_PRODUCT,
   ALL_SUB_CATEGORY,
   ALL_TYPE_BY_STORE,
   SINGLE_STORE_INFO,
@@ -271,6 +272,12 @@ export const routes: DemoRoute[] = [
   { service: "FASHION", method: "GET", path: MENS_PRODUCT, handler: () => ok(productsOfType(MEN_TYPE_ID)) },
   { service: "FASHION", method: "GET", path: WOMENS_PRODUCT, handler: () => ok(productsOfType(WOMEN_TYPE_ID)) },
   { service: "FASHION", method: "GET", path: KIDS_PRODUCT, handler: () => ok(productsOfType(KIDS_TYPE_ID)) },
+  {
+    service: "FASHION",
+    method: "GET",
+    path: `${SINGLE_PRODUCT}/:productId`,
+    handler: ({ params }) => ok(fashionProducts.find((p) => p._id === params.productId) ?? null),
+  },
   {
     service: "FASHION",
     method: "PUT",

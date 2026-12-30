@@ -31,7 +31,6 @@ yarn-error.log*
 .pnpm-debug.log*
 
 # env files (never commit real values; .env.example is the template)
-.env*
 !.env.example
 
 # vercel
@@ -50,3 +49,4 @@ playwright-report/
 
 # Embedded dev database (apps/api)
 .pglite
+config.bat

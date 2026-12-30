@@ -4,14 +4,14 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "tsx watch --tsconfig tsconfig.json src/server.ts",
-    "start": "tsx --tsconfig tsconfig.json src/server.ts",
+    "dev": "node init && tsx watch --tsconfig tsconfig.json src/server.ts",
+    "start": "node init && tsx --tsconfig tsconfig.json src/server.ts",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "db:generate": "drizzle-kit generate",
     "db:migrate": "tsx --tsconfig tsconfig.json src/db/migrate.ts",
     "db:seed": "tsx --tsconfig tsconfig.json src/seed/run.ts",
-    "build": "esbuild src/vercel.ts --bundle --platform=node --format=esm --target=node22 --outfile=dist/vercel.js --external:pg --external:hono --external:drizzle-orm --external:zod --external:@hono/* --external:@electric-sql/* --external:better-auth --external:@better-auth/*",
+    "build": "node init && esbuild src/vercel.ts --bundle --platform=node --format=esm --target=node22 --outfile=dist/vercel.js --external:pg --external:hono --external:drizzle-orm --external:zod --external:@hono/* --external:@electric-sql/* --external:better-auth --external:@better-auth/*",
     "vercel-build": "npm run db:seed && npm run build"
   },
   "dependencies": {

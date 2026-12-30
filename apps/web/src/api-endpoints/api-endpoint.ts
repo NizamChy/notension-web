@@ -136,6 +136,7 @@ export const ALL_CATEGORY = "/api/v1/category/all-category";
 export const KIDS_PRODUCT = "/api/v1/kids-product/product-info";
 export const MENS_PRODUCT = "/api/v1/men-product/product-info";
 export const WOMENS_PRODUCT = "/api/v1/women-product/product-info";
+export const SINGLE_PRODUCT = "/api/v1/product/single-product";
 export const SINGLE_STORE_INFO = "/api/v1/store-info/single-store";
 export const ALL_SUB_CATEGORY = "/api/v1/sub-category/all-subcategory";
 export const KIDS_PRODUCT_BY_TYPE = "/api/v1/kids-product/product-info-by-type";
