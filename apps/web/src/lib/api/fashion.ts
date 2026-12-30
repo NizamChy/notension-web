@@ -11,6 +11,7 @@ import {
   ALL_TYPE_BY_STORE,
   CREATE_ORDER,
   KIDS_PRODUCT_BY_TYPE,
+  SINGLE_PRODUCT,
   SINGLE_STORE_INFO,
 } from "@/api-endpoints/api-endpoint";
 import { apiGet, apiPost, apiPut } from "./request";
@@ -60,12 +61,15 @@ export const filterProducts = async (
   (await apiPut("FASHION", `${KIDS_PRODUCT_BY_TYPE}/${typeId}`, filter, list(fashion.fashionProduct)))
     .data;
 
-/** Finds a product by id. There is no product endpoint, so it searches every type. */
-export async function findProduct(productId: string): Promise<FashionProduct | null> {
-  const types = await getTypes();
-  const byType = await Promise.all(types.map((t) => filterProducts(t._id)));
-  return byType.flat().find((p) => p._id === productId) ?? null;
-}
+/** A product by id, or null when there is none. */
+export const findProduct = async (productId: string): Promise<FashionProduct | null> =>
+  (
+    await apiGet(
+      "FASHION",
+      `${SINGLE_PRODUCT}/${encodeURIComponent(productId)}`,
+      fashion.ok(fashion.fashionProduct.nullable()),
+    )
+  ).data;
 
 export const getStore = async (storeId: string): Promise<FashionStore> =>
   (await apiGet("FASHION", `${SINGLE_STORE_INFO}/${storeId}`, fashion.ok(fashion.fashionStore))).data;

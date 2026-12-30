@@ -122,6 +122,19 @@ describe("fashion API on the demo adapter", () => {
     expect(await findProduct("ffffffffffffffffffffffff")).toBeNull();
   });
 
+  it("reads one product with a single request", async () => {
+    const client = getApiClient(FASHION_BASE_URL);
+    const get = vi
+      .spyOn(client, "get")
+      .mockResolvedValue({ data: { success: true, message: "OK", data: products[0] }, headers: {} });
+    const put = vi.spyOn(client, "put");
+    expect((await findProduct(products[0]._id))?._id).toBe(products[0]._id);
+    expect(get.mock.calls.map(([path]) => path)).toEqual([
+      `/api/v1/product/single-product/${products[0]._id}`,
+    ]);
+    expect(put).not.toHaveBeenCalled();
+  });
+
   it("sends today's filter body", async () => {
     const put = vi
       .spyOn(getApiClient(FASHION_BASE_URL), "put")
