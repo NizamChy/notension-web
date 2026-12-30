@@ -15,6 +15,7 @@ import { fashionRoutes } from "./modules/fashion";
 import { healthCareRoutes } from "./modules/healthCare/healthCare";
 import { groceryRoutes } from "./modules/store/grocery";
 import { groceryOrderRoutes } from "./modules/store/grocery-orders";
+import { publicCache } from "./public-cache";
 
 export type AppOptions = {
   auth: Auth;
@@ -36,6 +37,7 @@ export function createApp(db: Db, opts: AppOptions) {
   app.on(["GET", "POST"], "/api/auth/*", (c) => opts.auth.auth.handler(c.req.raw));
 
   app.use("*", sessionLoader(opts.auth));
+  publicCache(app);
   app.route("/", adminRoutes(db, opts.auth, { protectedPhones: opts.protectedPhones ?? [] }));
   app.route("/", groceryRoutes(db));
   app.route("/", groceryOrderRoutes(db));

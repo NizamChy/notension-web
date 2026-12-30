@@ -110,6 +110,12 @@ const cases: [string, Req, z.ZodType?][] = [
   ["store + popular", byType(KIDS, { store_id: KIDS_STORE, is_popular: true })],
   ["store as number", byType(MEN, { store_id: 1 })],
   ["unknown type", byType(MISSING, {})],
+  [
+    "single product",
+    { method: "GET", path: `${P}/product/single-product/${sampleKids._id}` },
+    contract.ok(contract.fashionProduct.nullable()),
+  ],
+  ["single product unknown", { method: "GET", path: `${P}/product/single-product/${MISSING}` }],
   ["single store", { method: "GET", path: `${P}/store-info/single-store/${STORE}` }, contract.ok(contract.fashionStore)],
   ["single store with popup", { method: "GET", path: `${P}/store-info/single-store/${fashionStores[1]!._id}` }],
   ["single store missing", { method: "GET", path: `${P}/store-info/single-store/${MISSING}` }],

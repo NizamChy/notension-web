@@ -288,6 +288,12 @@ export const fashionCatalogRoutes = (db: Db) => {
     .get(`${P}/men-product/product-info`, async (c) => c.json(ok(await productsOfType(MEN_TYPE_ID))))
     .get(`${P}/women-product/product-info`, async (c) => c.json(ok(await productsOfType(WOMEN_TYPE_ID))))
     .get(`${P}/kids-product/product-info`, async (c) => c.json(ok(await productsOfType(KIDS_TYPE_ID))))
+    // One product by id, or null: an unknown id is an answer, so that a 404
+    // here can only mean the API itself is wrong.
+    .get(`${P}/product/single-product/:productId`, async (c) => {
+      const [row] = await loadProducts(db, eq(fashionProducts.productId, c.req.param("productId")));
+      return c.json(ok(row ? toProduct(row) : null));
+    })
     .put(
       `${P}/kids-product/product-info-by-type/:typeId`,
       zValidator("json", contract.productFilterInput),
